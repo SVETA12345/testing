@@ -1,5 +1,15 @@
 FROM node:alpine
 
+WORKDIR /app
+
 COPY . .
 
-CMD ["npm", "run", "start:prod"]
+RUN apk add --no-cache make
+
+RUN npm ci
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main"]

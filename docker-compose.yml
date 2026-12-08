@@ -18,6 +18,24 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "-q",
+          "-O",
+          "/dev/null",
+          "--post-data",
+          '{"query":"{ ping }"}',
+          "--header",
+          "Content-Type: application/json",
+          "http://localhost:3000/graphql",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   nginx:
     image: nginx:alpine
