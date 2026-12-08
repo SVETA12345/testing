@@ -110,10 +110,4 @@ Chosen: single-app Nest monolith (src/app.module.ts); kept wallet/prisma/graphql
 
 ## What I delegated
 
-Chosen: key decisions made by owner; implementation delegated to the tool; verified with build/lint + API checks
 
-Главные развилки решила сама — оставить монолит, считать balance только по COMPLETED,
-открытые холды в available, месяцы по UTC. Непосредственно код (сервисы, резолверы,
-миграцию с последовательностями) отдала инструменту. Проверяла так: прогнала build и lint,
-потом дёргала API и сверялась с ручным подсчётом — для счёта 101 получилось 5723.68 /
-5423.68, и это совпало с тем, что я насчитала вручную по строкам транзакций.
